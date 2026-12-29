@@ -3,7 +3,7 @@
  * dashIcon.js
  *
  * @author     GdH <G-dH@github.com>
- * @copyright  2024
+ * @copyright  2024 -2026
  * @license    GPL-3.0
  */
 
@@ -192,5 +192,12 @@ const OpenWindowsIcon = GObject.registerClass({
 
     acceptDrop() {
         return false;
+    }
+
+    destroy() {
+        super.destroy();
+        this.toggleButton = null;
+        this.icon = null;
+        this._iconActor = null;
     }
 });
